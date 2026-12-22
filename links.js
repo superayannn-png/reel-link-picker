@@ -29,11 +29,12 @@
       return null;
     }catch{return null}
   }
-  // FastDL's documented, user-initiated address-bar shortcut. No automatic requests.
-  function fastdlUrl(value){
+  // Cobalt documented prefill shortcut; no network request until user clicks.
+  function cobaltUrl(value){
+    if(typeof value!=="string"||!value.startsWith("https://"))return null;
     const item=normalize(value);
-    if(!item||item.platform!=="instagram")return null;
-    return "https://f-d.app/"+item.url;
+    if(!item||!["instagram","tiktok"].includes(item.platform))return null;
+    return "https://cobalt.tools/#"+encodeURIComponent(item.url);
   }
   function classify(a,base){
     const item=normalize(a.getAttribute("href"),base);
@@ -71,6 +72,6 @@
     }
     return Array.from(seen.values());
   }
-  root.ReelLinks={normalize,classify,getLink,visible,scan,fastdlUrl};
+  root.ReelLinks={normalize,classify,getLink,visible,scan,cobaltUrl};
   if(typeof module!=="undefined")module.exports=root.ReelLinks;
 })(globalThis);

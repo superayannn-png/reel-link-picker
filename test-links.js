@@ -14,8 +14,14 @@ console.log("8 YouTube/TikTok tests passed");
 
 
 const dl = require("./links.js");
-require("node:assert/strict").equal(dl.fastdlUrl("https://www.instagram.com/reel/ABC/?igsh=private"),"https://f-d.app/https://www.instagram.com/reel/ABC/");
-require("node:assert/strict").equal(dl.fastdlUrl("https://www.instagram.com/p/abc/"),"https://f-d.app/https://www.instagram.com/p/abc/");
-require("node:assert/strict").equal(dl.fastdlUrl("https://www.youtube.com/watch?v=dQw4w9WgXcQ"),null);
-require("node:assert/strict").equal(dl.fastdlUrl("https://evilexample.net/reel/ABC/"),null);
-console.log("4 FastDL shortcut tests passed");
+const assertCobalt=require("node:assert/strict");
+const ig="https://www.instagram.com/reel/ABC/";
+assertCobalt.equal(dl.cobaltUrl(ig+"?igsh=private"),"https://cobalt.tools/#"+encodeURIComponent(ig));
+const post="https://www.instagram.com/p/abc/";
+assertCobalt.equal(dl.cobaltUrl(post),"https://cobalt.tools/#"+encodeURIComponent(post));
+const tiktok="https://www.tiktok.com/@abc/video/123456789";
+assertCobalt.equal(dl.cobaltUrl(tiktok),"https://cobalt.tools/#"+encodeURIComponent(tiktok));
+assertCobalt.equal(dl.cobaltUrl("https://www.youtube.com/watch?v=dQw4w9WgXcQ"),null);
+assertCobalt.equal(dl.cobaltUrl("https://evilexample.net/reel/ABC/"),null);
+assertCobalt.equal(dl.cobaltUrl("/reel/ABC/"),null);
+console.log("6 Cobalt shortcut tests passed");
