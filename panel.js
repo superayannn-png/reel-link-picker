@@ -15,7 +15,17 @@ $("copy-notes").onclick=()=>copy(notes.value);
 $("add-current").onclick=()=>latest&&addNotes([latest.url]);
 $("add-all").onclick=()=>addNotes(links.map(x=>x.url));
 $("open-video").onclick=async()=>{if(latest)await chrome.tabs.create({url:latest.url});};
-$("save-links").onclick=async()=>{await scan(); if(!links.length)return;const obj=URL.createObjectURL(new Blob([links.map(x=>x.url).join("\n")+"\n"],{type:"text/plain"}));const a=document.createElement("a");a.href=obj;a.download="video-links.txt";a.click();setTimeout(()=>URL.revokeObjectURL(obj),1000);};
+function saveLinkFile(items,filename){if(!items.length)return;const obj=URL.createObjectURL(new Blob([items.join("\n")+"\n"],{type:"text/plain"}));const a=document.createElement("a");a.href=obj;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(obj),1000)}
+$("save-links").onclick=async()=>{await scan();saveLinkFile(links.map(x=>x.url),"video-links.txt")};
+let queue=[],opened=0,opening=false;
+const queueKey="reel-picker-bulk-v1";
+function safeUrl(value){if(typeof value!=="string"||!value.startsWith("https://"))return null;return ReelLinks.normalize(value)?.url||null}
+try{const saved=JSON.parse(localStorage.getItem(queueKey)||"{}");queue=Array.isArray(saved.urls)?[...new Set(saved.urls.map(safeUrl).filter(Boolean))]:[];opened=Number.isInteger(saved.opened)?Math.max(0,Math.min(queue.length,saved.opened)):0}catch{}
+function queueRender(message){$("queue-count").textContent=queue.length+" queued / "+opened+" opened";$("queue-links").value=queue.join("\n");for(const id of ["queue-copy","queue-save","queue-clear"])$(id).disabled=!queue.length||opening;$("queue-next").disabled=opening||opened>=queue.length;if(message)$("queue-status").textContent=message;try{localStorage.setItem(queueKey,JSON.stringify({urls:queue,opened}))}catch{}}
+$("queue-add").onclick=async()=>{await scan();const before=queue.length;queue=[...new Set([...queue,...links.map(x=>safeUrl(x.url)).filter(Boolean)])];queueRender("Added "+(queue.length-before)+" new link(s).")};
+$("queue-copy").onclick=()=>copy(queue.join("\n"));
+$("queue-save").onclick=()=>saveLinkFile(queue,"bulk-video-links.txt");
+$("queue-clear").onclick=()=>{if(opening)return;queue=[];opened=0;queueRender("Queue cleared.")};
+$("queue-next").onclick=async()=>{if(opening||opened>=queue.length)return;opening=true;queueRender();try{await chrome.tabs.create({url:queue[opened]});opened++;queueRender(opened===queue.length?"All links opened. Download only where the platform allows.":"Opened video "+opened+". Use its official download option if available.")}catch{queueRender("Could not open the video. Try again.")}finally{opening=false;queueRender()}};
+queueRender();
 scan();
-
-

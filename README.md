@@ -5,6 +5,7 @@ A lightweight, local-only Chrome extension for collecting video and Reel links f
 - Hover a visible video card to display its permalink and copy it without opening the video.
 - Open the side panel to copy an individual link or **Copy All** visible video links.
 - Save links and notes into a local notepad; copy notes or export the visible list as a plain-text file.
+- **Bulk Reel / Video Links** adds all visible links to a saved, deduplicated queue across scrolling and tab changes. Copy or download the full link list as a `.txt` file, or open queued videos one at a time for official download options.
 - Use **Open video / download options** to visit the item's official platform page and use a download feature if available. This extension does not retrieve or download protected media.
 
 ## Install (Chrome 116+)
@@ -18,11 +19,10 @@ A lightweight, local-only Chrome extension for collecting video and Reel links f
 Hover a visible video card or link. The current permalink appears in the panel and a small copy button appears over the card. Click Copy All to collect visible, deduplicated links. Refresh the list after scrolling. Instagram post links are optional; Reels exposed through /p/ are recognized when their visible page markup identifies them as Reels.
 
 ## Privacy and limitations
-No account credentials, analytics, cookies, backend, automatic navigation, or remote requests are used by the extension. The notes stay in the browser's local storage. Clipboard access is for explicit Copy actions. Content script access is limited to the three supported sites. The extension reads visible page anchors; cards without exposed permalinks cannot be resolved until opened. Sites can change their markup, so live compatibility may vary. Use the extension in accordance with applicable platform terms and only download or reuse content you have permission to use. This is not affiliated with Instagram, YouTube, TikTok, or their owners.
+No account credentials, analytics, cookies, backend, automatic navigation, or remote requests are used by the extension. The notes and bulk link queue stay in the browser's local storage. Clipboard access is for explicit Copy actions. Content script access is limited to the three supported sites. The extension reads visible page anchors; cards without exposed permalinks cannot be resolved until opened. Sites can change their markup, so live compatibility may vary. Use the extension in accordance with applicable platform terms and only download or reuse content you have permission to use. This is not affiliated with Instagram, YouTube, TikTok, or their owners.
 
 ## Development
 No dependencies or build step are required. Run `node test-links.js` (Node.js) to test link normalization and classification. Browser verification: load the unpacked extension and test visible result cards, copying, scrolling, and notes. Instagram hover was observed live; the added YouTube/TikTok patterns were tested with synthetic URLs and still need real-site testing.
 
 ## License
 MIT; see LICENSE.
-
