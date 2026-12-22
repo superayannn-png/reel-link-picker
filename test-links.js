@@ -12,3 +12,10 @@ assert.equal(normalize("https://www.tiktok.com/@creator"),null);
 assert.equal(normalize("https://www.tiktok.com/t/ABC123/").url,"https://www.tiktok.com/t/ABC123/");
 console.log("8 YouTube/TikTok tests passed");
 
+
+const dl = require("./links.js");
+require("node:assert/strict").equal(dl.fastdlUrl("https://www.instagram.com/reel/ABC/?igsh=private"),"https://f-d.app/https://www.instagram.com/reel/ABC/");
+require("node:assert/strict").equal(dl.fastdlUrl("https://www.instagram.com/p/abc/"),"https://f-d.app/https://www.instagram.com/p/abc/");
+require("node:assert/strict").equal(dl.fastdlUrl("https://www.youtube.com/watch?v=dQw4w9WgXcQ"),null);
+require("node:assert/strict").equal(dl.fastdlUrl("https://evilexample.net/reel/ABC/"),null);
+console.log("4 FastDL shortcut tests passed");

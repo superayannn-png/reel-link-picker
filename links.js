@@ -29,6 +29,12 @@
       return null;
     }catch{return null}
   }
+  // FastDL's documented, user-initiated address-bar shortcut. No automatic requests.
+  function fastdlUrl(value){
+    const item=normalize(value);
+    if(!item||item.platform!=="instagram")return null;
+    return "https://f-d.app/"+item.url;
+  }
   function classify(a,base){
     const item=normalize(a.getAttribute("href"),base);
     if(!item||item.kind!=="post")return item;
@@ -65,6 +71,6 @@
     }
     return Array.from(seen.values());
   }
-  root.ReelLinks={normalize,classify,getLink,visible,scan};
+  root.ReelLinks={normalize,classify,getLink,visible,scan,fastdlUrl};
   if(typeof module!=="undefined")module.exports=root.ReelLinks;
 })(globalThis);
