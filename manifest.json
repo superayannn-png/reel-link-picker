@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Reel Link Picker",
+  "version": "1.3.0",
+  "description": "Copy Instagram, YouTube and TikTok video links on hover or in the side panel.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "clipboardWrite"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Reel Link Picker"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.instagram.com/*",
+        "https://instagram.com/*",
+        "https://www.youtube.com/*",
+        "https://youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://www.tiktok.com/*",
+        "https://tiktok.com/*",
+        "https://m.tiktok.com/*"
+      ],
+      "js": [
+        "links.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
